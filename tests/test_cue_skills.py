@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
+CREATOR_SKILLS_DIR = ROOT / "content-creator-studio" / "skills"
 DIST_DIR = ROOT / "dist"
 
 
@@ -34,12 +35,12 @@ def run_cli(script_path: Path, args: list[str]) -> subprocess.CompletedProcess:
 
 
 class TestPackagingAndSpec(unittest.TestCase):
-  def test_validate_and_package_all_six_skills(self):
+  def test_validate_and_package_all_ten_skills(self):
     res = run_cli(ROOT / "scripts" / "package_and_validate.py", [])
     self.assertEqual(res.returncode, 0, msg=f"stderr={res.stderr}\nstdout={res.stdout}")
-    self.assertIn("Validated 6 Cue by Manus skills", res.stdout)
+    self.assertIn("Validated 10 Cue by Manus skills", res.stdout)
 
-    expected_skills = [
+    core_skills = [
         "cue-credit-guard",
         "cue-call-and-email-ops",
         "cue-wallet-deal-sniper",
@@ -47,8 +48,27 @@ class TestPackagingAndSpec(unittest.TestCase):
         "cue-routine-calendar-autopilot",
         "cue-dream-group-orchestrator",
     ]
+    creator_skills = [
+        "cue-creator-research-scout",
+        "cue-creator-script-architect",
+        "cue-creator-production-qa",
+        "cue-creator-delivery-ops",
+    ]
+    expected_skills = [*core_skills, *creator_skills]
+    for name in core_skills:
+      self.assertTrue((SKILLS_DIR / name / "SKILL.md").exists(), f"Missing core skill in skills/{name}")
+      self.assertFalse(any((SKILLS_DIR / name).rglob("__pycache__")), f"__pycache__ left in skills/{name}")
+    for name in creator_skills:
+      self.assertTrue(
+          (CREATOR_SKILLS_DIR / name / "SKILL.md").exists(),
+          f"Missing creator skill in content-creator-studio/skills/{name}",
+      )
+      self.assertFalse((SKILLS_DIR / name).exists(), f"Creator skill {name} should live in content-creator-studio/skills/")
+      self.assertFalse(
+          any((CREATOR_SKILLS_DIR / name).rglob("__pycache__")),
+          f"__pycache__ left in content-creator-studio/skills/{name}",
+      )
     for name in expected_skills:
-      self.assertFalse(any((SKILLS_DIR / name).rglob("__pycache__")), f"__pycache__ left in {name}")
       for ext in (".skill", ".zip"):
         arc = DIST_DIR / f"{name}{ext}"
         self.assertTrue(arc.exists(), f"Missing archive {arc}")
@@ -72,6 +92,14 @@ class TestPackagingAndSpec(unittest.TestCase):
       names = set(zf.namelist())
       for name in expected_skills:
         self.assertIn(f"{name}/SKILL.md", names)
+
+    creator_pack = DIST_DIR / "cue-creator-studio-squad-pack.zip"
+    self.assertTrue(creator_pack.exists())
+    with zipfile.ZipFile(creator_pack, "r") as zf:
+      names = set(zf.namelist())
+      for name in creator_skills:
+        self.assertIn(f"{name}/SKILL.md", names)
+      self.assertNotIn("cue-credit-guard/SKILL.md", names)
 
 
 class TestCueCreditGuard(unittest.TestCase):
