@@ -17,6 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
+CREATOR_SKILLS_DIR = ROOT / "content-creator-studio" / "skills"
+SKILL_ROOTS = (SKILLS_DIR, CREATOR_SKILLS_DIR)
 DIST_DIR = ROOT / "dist"
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -255,7 +257,9 @@ def cleanup_pycache(skills_dir: Path) -> None:
 
 
 def package_skills(skill_dirs: list[Path]) -> list[Path]:
-  cleanup_pycache(SKILLS_DIR)
+  for root_dir in SKILL_ROOTS:
+    if root_dir.exists():
+      cleanup_pycache(root_dir)
   DIST_DIR.mkdir(parents=True, exist_ok=True)
   created: list[Path] = []
 
@@ -276,6 +280,16 @@ def package_skills(skill_dirs: list[Path]) -> list[Path]:
         write_posix_zip_entry(zf, file_path, arcname)
   created.append(pack_path)
 
+  creator_dirs = [s for s in skill_dirs if s.name.startswith("cue-creator-")]
+  if creator_dirs:
+    creator_pack_path = DIST_DIR / "cue-creator-studio-squad-pack.zip"
+    with zipfile.ZipFile(creator_pack_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+      for sdir in creator_dirs:
+        for file_path in iter_clean_skill_files(sdir):
+          arcname = (Path(sdir.name) / file_path.relative_to(sdir)).as_posix()
+          write_posix_zip_entry(zf, file_path, arcname)
+    created.append(creator_pack_path)
+
   # Verify archive integrity, POSIX metadata, executable bits, and LF line endings
   for arc in created:
     with zipfile.ZipFile(arc, "r") as zf:
@@ -285,6 +299,11 @@ def package_skills(skill_dirs: list[Path]) -> list[Path]:
       names = set(zf.namelist())
       if arc.name == "cue-by-manus-useful-skills-pack.zip":
         for sdir in skill_dirs:
+          expected = f"{sdir.name}/SKILL.md"
+          if expected not in names:
+            raise RuntimeError(f"Missing {expected} in {arc}")
+      elif arc.name == "cue-creator-studio-squad-pack.zip":
+        for sdir in creator_dirs:
           expected = f"{sdir.name}/SKILL.md"
           if expected not in names:
             raise RuntimeError(f"Missing {expected} in {arc}")
@@ -308,11 +327,27 @@ def package_skills(skill_dirs: list[Path]) -> list[Path]:
 
 
 def main() -> int:
-  if not SKILLS_DIR.exists():
-    print(f"Error: skills directory not found: {SKILLS_DIR}", file=sys.stderr)
+  existing_roots = [r for r in SKILL_ROOTS if r.exists()]
+  if not existing_roots:
+    print(f"Error: no skill root directories found under {ROOT}", file=sys.stderr)
     return 1
 
-  skill_dirs = sorted([p for p in SKILLS_DIR.iterdir() if p.is_dir()])
+  skill_dirs: list[Path] = []
+  seen_names: dict[str, Path] = {}
+  for root_dir in existing_roots:
+    for p in sorted(root_dir.iterdir()):
+      if not p.is_dir():
+        continue
+      if p.name in seen_names:
+        print(
+            f"Error: duplicate skill directory {p.name!r} in {seen_names[p.name]} and {p}",
+            file=sys.stderr,
+        )
+        return 1
+      seen_names[p.name] = p
+      skill_dirs.append(p)
+
+  skill_dirs.sort(key=lambda p: p.name)
   if not skill_dirs:
     print("Error: no skill directories found", file=sys.stderr)
     return 1
@@ -334,6 +369,7 @@ def main() -> int:
       "target_platform": "Cue by Manus",
       "skill_count": len(skill_dirs),
       "skills": [s["skill"] for s in summary],
+      "skill_paths": {sdir.name: sdir.relative_to(ROOT).as_posix() for sdir in skill_dirs},
       "archives": [a.name for a in archives],
   }
   manifest_path = DIST_DIR / "manifest.json"
