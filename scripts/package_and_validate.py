@@ -8,12 +8,12 @@ Pure Python 3 stdlib only.
 
 import ast
 import json
-from pathlib import Path
 import re
 import shutil
 import sys
 import time
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
@@ -122,11 +122,10 @@ def audit_python_stdlib_only(py_file: Path) -> list[str]:
         top = alias.name.split(".")[0]
         if top not in stdlib:
           errors.append(f"{py_file.name}: non-stdlib import {alias.name!r}")
-    elif isinstance(node, ast.ImportFrom):
-      if node.level == 0 and node.module:
-        top = node.module.split(".")[0]
-        if top not in stdlib:
-          errors.append(f"{py_file.name}: non-stdlib from-import {node.module!r}")
+    elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+      top = node.module.split(".")[0]
+      if top not in stdlib:
+        errors.append(f"{py_file.name}: non-stdlib from-import {node.module!r}")
   return errors
 
 
@@ -299,9 +298,8 @@ def package_skills(skill_dirs: list[Path]) -> list[Path]:
         if zi.create_system != 3:
           raise RuntimeError(f"Non-Unix create_system={zi.create_system} for {zi.filename} in {arc}")
         mode = (zi.external_attr >> 16) & 0o777
-        if "/scripts/" in zi.filename and zi.filename.endswith(".py"):
-          if mode != 0o755:
-            raise RuntimeError(f"Expected 0o755 on {zi.filename} in {arc}, got {oct(mode)}")
+        if "/scripts/" in zi.filename and zi.filename.endswith(".py") and mode != 0o755:
+          raise RuntimeError(f"Expected 0o755 on {zi.filename} in {arc}, got {oct(mode)}")
         data = zf.read(zi.filename)
         if b"\r\n" in data:
           raise RuntimeError(f"CRLF line ending found in {zi.filename} inside {arc}")
@@ -339,7 +337,8 @@ def main() -> int:
       "archives": [a.name for a in archives],
   }
   manifest_path = DIST_DIR / "manifest.json"
-  manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+  with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
+    f.write(json.dumps(manifest, indent=2) + "\n")
   print(f"OK: Validated {len(skill_dirs)} Cue by Manus skills and built {len(archives)} archives in {DIST_DIR}")
   return 0
 
