@@ -1,0 +1,27 @@
+{
+  "target_platform": "Cue by Manus",
+  "skill_count": 6,
+  "skills": [
+    "cue-call-and-email-ops",
+    "cue-credit-guard",
+    "cue-dream-group-orchestrator",
+    "cue-inbox-subscription-defender",
+    "cue-routine-calendar-autopilot",
+    "cue-wallet-deal-sniper"
+  ],
+  "archives": [
+    "cue-call-and-email-ops.skill",
+    "cue-call-and-email-ops.zip",
+    "cue-credit-guard.skill",
+    "cue-credit-guard.zip",
+    "cue-dream-group-orchestrator.skill",
+    "cue-dream-group-orchestrator.zip",
+    "cue-inbox-subscription-defender.skill",
+    "cue-inbox-subscription-defender.zip",
+    "cue-routine-calendar-autopilot.skill",
+    "cue-routine-calendar-autopilot.zip",
+    "cue-wallet-deal-sniper.skill",
+    "cue-wallet-deal-sniper.zip",
+    "cue-by-manus-useful-skills-pack.zip"
+  ]
+}
