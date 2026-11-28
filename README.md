@@ -1,12 +1,19 @@
 # Cue by Manus — Useful Skills Pack
 
-Six production-grade, **Cue-by-Manus-only** Agent Skills engineered to turn a Cue personal agent from a credit-burning chatbot into a disciplined, verifiable, real-world executive operator.
+Ten production-grade, **Cue-by-Manus-only** Agent Skills engineered to turn Cue personal agents from credit-burning chatbots into disciplined, verifiable, multi-agent real-world operators—including a dedicated **4-Agent Content Creator Studio Squad** covering the complete pipeline from **Research → Script → Production/QA → Delivery & Dream Feedback**.
 
 Every skill follows the official Manus / Agent Skills `SKILL.md` standard (progressive disclosure, strict YAML frontmatter, on-demand `references/`) and bundles a **zero-dependency Python 3 stdlib CLI tool** in `scripts/` that runs cleanly inside Cue's cloud Ubuntu sandbox.
 
 ---
 
-## Included Skills (6 Built & Packaged)
+## Repository Layout
+
+- **`skills/`** — Core 6 Cue Operator skills (credit guard, calls/emails, deal sniper, subscription defender, calendar autopilot, Dream & group orchestrator).
+- **`content-creator-studio/skills/`** — Dedicated **4-Agent Content Creator Studio Squad** (`Radar → Quill → Frame → Beacon`), with its own standalone guide in [`content-creator-studio/README.md`](content-creator-studio/README.md).
+
+---
+
+## Core Cue Operator Skills (`skills/` — 6 Built & Packaged)
 
 | Skill | Slash Command | What It Fixes in Cue by Manus | Upload Package |
 |---|---|---|---|
@@ -17,7 +24,20 @@ Every skill follows the official Manus / Agent Skills `SKILL.md` standard (progr
 | **Routine & Calendar Autopilot** | `/cue-routine-calendar-autopilot` | Audits timezone-aware calendar overlaps & buffer squeezes, computes conflict-free reschedule slots, and builds <250-word WhatsApp/Cue briefings. | `dist/cue-routine-calendar-autopilot.skill` |
 | **Dream & Group Orchestrator** | `/cue-dream-group-orchestrator` | Enforces evidence-backed handoff packets across Cue Multi-Agent Group Chats (zero ping-pong loops) and deduplicates/resolves Dream Memory conflicts. | `dist/cue-dream-group-orchestrator.skill` |
 
-See [RESEARCH_CATALOG.md](RESEARCH_CATALOG.md) for the full internet research synthesis and 6 additional Tier 2 Cue-only skill ideas.
+---
+
+## Content Creator Multi-Agent Studio Squad (`content-creator-studio/skills/` — 4 Built & Packaged)
+
+Organized in its own [`content-creator-studio/`](content-creator-studio/README.md) folder so **Cue by Manus** can run **4 specialized agents** inside one Multi-Agent Group Chat (chained via `/cue-dream-group-orchestrator` `--max-hops 3` and `/cue-credit-guard`) from initial trend research all the way to verified delivery and Dream Memory learning:
+
+| Hop & Agent Persona | Skill & Slash Command | What It Does in Cue by Manus | Source Folder / Upload Package |
+|---|---|---|---|
+| **Hop 1 — Radar** *(Research & Trend Scout)* | `/cue-creator-research-scout` | Scores trend velocity vs. saturation, prevents archive topic cannibalization, gates stats on primary/reputable URLs, and emits Hop 1→2 Research Brief + `verified_facts.json`. | [`content-creator-studio/skills/cue-creator-research-scout/`](content-creator-studio/skills/cue-creator-research-scout/SKILL.md) / `dist/cue-creator-research-scout.skill` |
+| **Hop 2 — Quill** *(Script & Storyboard Architect)* | `/cue-creator-script-architect` | Ranks platform hooks/titles/thumbnails, audits exact WPM runtime, hook speed, visual cadence, Dream Voice DNA anti-slop rules & Hop 1 claim citations, and exports timecoded Markdown Storyboards. | [`content-creator-studio/skills/cue-creator-script-architect/`](content-creator-studio/skills/cue-creator-script-architect/SKILL.md) / `dist/cue-creator-script-architect.skill` |
+| **Hop 3 — Frame** *(Production, Repurposing & QA)* | `/cue-creator-production-qa` | Validates `.srt` captions (overlaps, line wrapping, CPS), audits 9-platform repurposing packs (FTC `#ad`, UTMs, anti-copypaste, licenses, file sizes), and signs SHA-256 Delivery Readiness Manifests. | [`content-creator-studio/skills/cue-creator-production-qa/`](content-creator-studio/skills/cue-creator-production-qa/SKILL.md) / `dist/cue-creator-production-qa.skill` |
+| **Hop 4 — Beacon** *(Delivery, Sponsor Ops & Analyst)* | `/cue-creator-delivery-ops` | Re-verifies SHA-256 checksums, enforces sponsor approvals, timezone-aware embargoes & cooldown gaps, pauses at Human Approval Decision Briefs / client email drafts, logs live URLs (`T+24h`/`T+7d`), and feeds postmortems back into Dream Memory. | [`content-creator-studio/skills/cue-creator-delivery-ops/`](content-creator-studio/skills/cue-creator-delivery-ops/SKILL.md) / `dist/cue-creator-delivery-ops.skill` |
+
+See [RESEARCH_CATALOG.md](RESEARCH_CATALOG.md) for the full architecture synthesis and Cue-only skill roadmap.
 
 ---
 
@@ -26,13 +46,15 @@ See [RESEARCH_CATALOG.md](RESEARCH_CATALOG.md) for the full internet research sy
 ### Method 1: Upload Individual `.skill` or `.zip` Files (Fastest)
 1. Open **Cue by Manus** / Manus workspace and open the **Skills** tab in the sidebar.
 2. Click **`+ Add`** → **Upload a skill**.
-3. Drag and drop any `.skill` (or `.zip`) file from `dist/` — or drag an entire unzipped folder from `skills/<skill-name>/`.
-4. Trigger in any Cue chat or Routine with `/<skill-name>` (e.g., `/cue-credit-guard` or `/cue-wallet-deal-sniper`).
+3. Drag and drop any `.skill` (or `.zip`) file from `dist/` — or drag an entire unzipped folder from `skills/<skill-name>/` or `content-creator-studio/skills/<skill-name>/`.
+4. Trigger in any Cue chat or Routine with `/<skill-name>` (e.g., `/cue-creator-research-scout` or `/cue-credit-guard`).
 
-### Method 2: Upload the Multi-Skill Pack
-- Upload `dist/cue-by-manus-useful-skills-pack.zip` (or push this folder to a GitHub repository and use **Skills → + Add → Import from GitHub**).
+### Method 2: Upload a Multi-Skill Pack
+- **All 10 Skills**: Upload `dist/cue-by-manus-useful-skills-pack.zip` (or import this GitHub repository via **Skills → + Add → Import from GitHub**).
+- **4-Agent Content Creator Studio Squad Only**: Upload `dist/cue-creator-studio-squad-pack.zip`.
 
 ### Recommended Skill Chains Inside Cue
+- **4-Agent Content Creator Studio (Group Chat)**: `/cue-credit-guard` + `/cue-dream-group-orchestrator` orchestrating `Radar` (`/cue-creator-research-scout`) → `Quill` (`/cue-creator-script-architect`) → `Frame` (`/cue-creator-production-qa`) → `Beacon` (`/cue-creator-delivery-ops`) → Dream Memory loop.
 - **Safe Deep Research + Purchase**: `/cue-credit-guard` → `/cue-wallet-deal-sniper`
 - **Multi-Agent Trip / Event Squad (Group Chat)**: `/cue-dream-group-orchestrator` + `/cue-credit-guard` + `/cue-call-and-email-ops`
 - **Daily Morning Chief-of-Staff Routine**: `/cue-inbox-subscription-defender` → `/cue-routine-calendar-autopilot`
