@@ -58,22 +58,23 @@ Unlike stateless chatbots or IDE coding assistants, a Cue by Manus agent operate
 | 5 | **`cue-routine-calendar-autopilot`** | Scheduled Routines, Calendar/Email Connectors, WhatsApp/iMessage | Fixes LLM time/timezone math errors, detects buffer squeezes & conflicts, compiles <250-word mobile briefings | `scripts/schedule_ops.py` |
 | 6 | **`cue-dream-group-orchestrator`** | Multi-Agent Group Chats, Memory & Dream Engine | Stops group-chat ping-pong loops via strict evidence-backed handoff packets; deduplicates & resolves Dream memory conflicts | `scripts/dream_swarm.py` |
 
-### Tier 1B — 4-Agent Content Creator Studio Squad (`content-creator-studio/skills/` — 4 Built, Tested & Packaged)
+### Tier 1B — Content Creator Studio Squad (`content-creator-studio/skills/` — 5 Built, Tested & Packaged)
 
 | # | Skill Name | Cue Agent Role & Primitives | Exact Problem It Kills | Bundled Sandbox CLI |
 |---|---|---|---|---|
-| 7 | **`cue-creator-research-scout`** | **Hop 1 (`Radar`)** — Scheduled Browser Routines, Dream Memory, Group Chat | Kills generic/stale topic pitches, archive topic cannibalization, and unverified forum stats before scripting begins | `scripts/research_scout.py` |
-| 8 | **`cue-creator-script-architect`** | **Hop 2 (`Quill`)** — Dream Voice DNA, Cloud Sandbox, Group Chat | Kills broken WPM runtime estimates, slow hooks, AI-slop clichés, missing visual cues, and uncited stats in scripts | `scripts/script_architect.py` |
-| 9 | **`cue-creator-production-qa`** | **Hop 3 (`Frame`)** — Cloud Ubuntu Sandbox, Artifacts, Group Chat | Kills broken/overlapping `.srt` captions, copy-paste repurposing, missing FTC `#ad` disclosures, missing UTMs, and 0-byte/tampered files | `scripts/production_qa.py` |
-| 10 | **`cue-creator-delivery-ops`** | **Hop 4 (`Beacon`)** — Dedicated Agent Email, Human Approval Gate, Analytics Routines, Dream Memory | Kills unapproved publishing, sponsor embargo breaches, same-channel schedule collisions, unpaid revision creep, and post-and-pray amnesia | `scripts/delivery_ops.py` |
+| 7 | **`cue-creator-research-scout`** | **Hop 1 (`Radar`/`Snipy`)** — Scheduled Browser Routines, Dream Memory, Group Chat | Kills generic/stale topic pitches, archive topic cannibalization, and unverified forum stats before scripting begins | `scripts/research_scout.py` |
+| 8 | **`cue-creator-script-architect`** | **Hop 2 (`Quill`/`scripter`)** — Dream Voice DNA, Cloud Sandbox, Group Chat | Kills broken WPM runtime estimates, slow hooks, AI-slop clichés, missing visual cues, and uncited stats in scripts | `scripts/script_architect.py` |
+| 9 | **`cue-creator-science-shorts`** | **Step 3A on `Frame`/`ProQ` (or 5th Agent)** — Cloud Ubuntu Sandbox (`ffmpeg`/`rsvg-convert`/`edge-tts`), Artifacts, Group Chat | Automates `@BukuCatatanLM`-style Indonesian everyday-science Shorts (`1080×1920`, `25fps`, `-16 LUFS`, `y=74%–85%` safe-zone captions, epistemic honesty badges, 3 visual modes, peer-reviewed Gen 2 descriptions) with 1:1 `ProQ`/`Beacon` handoff | `scripts/science_shorts_studio.py` |
+| 10 | **`cue-creator-production-qa`** | **Hop 3B (`Frame`/`ProQ`)** — Cloud Ubuntu Sandbox, Artifacts, Group Chat | Kills broken/overlapping `.srt` captions, copy-paste repurposing, missing FTC `#ad` disclosures, missing UTMs, and 0-byte/tampered files | `scripts/production_qa.py` |
+| 11 | **`cue-creator-delivery-ops`** | **Hop 4 (`Beacon`)** — Dedicated Agent Email, Human Approval Gate, Analytics Routines, Dream Memory | Kills unapproved publishing, sponsor embargo breaches, same-channel schedule collisions, unpaid revision creep, and post-and-pray amnesia | `scripts/delivery_ops.py` |
 
 ### Tier 2 — Next-Wave Cue-Only Skill Candidates (Expansion Roadmap)
 
 | # | Proposed Skill Name | Cue Primitives Harnessed | Practical Everyday Value |
 |---|---|---|---|
-| 11 | **`cue-travel-disruption-rebooker`** | Email/Phone Triggers, Trip.com/Calendar Connectors, Wallet | Watches confirmation emails/SMS for delays/cancellations, pre-stages alternate flights/hotels + hotel check-in notifications within policy caps. |
-| 12 | **`cue-appointment-slot-sniper`** | Scheduled Browser Routines, Calendar, Phone/SMS | Polls DMV, embassy/visa, specialist clinic, or restaurant portals for earlier cancellations, checks calendar conflicts, and holds/alerts immediately. |
-| 13 | **`cue-venue-qr-dining-concierge`** | Venue QR Code Session, Dream Dietary Memory, Wallet | Applies stored allergies/dietary/spice/budget rules when scanning restaurant/café QR menus, flags hidden service charges, and stages split/group orders. |
-| 14 | **`cue-bill-and-refund-negotiator`** | Dedicated Phone Number, Dedicated Email, Receipt Ledger | Automates internet/telecom retention calls, airline delay compensation claims, and defective-item return escalations with documented escalation ladders. |
-| 15 | **`cue-receipt-to-expense-vault`** | Dedicated Email Alias, Cloud Sandbox, Spreadsheet/Xero Connector | Auto-ingests emailed invoices and wallet receipts, normalizes tax/FX lines, flags missing VAT/receipts, and exports monthly accountant-ready CSVs. |
-| 16 | **`cue-shared-group-trip-captain`** | Multi-Agent Group Chat, WhatsApp/iMessage, Wallet | Coordinates multi-person trips or family events: tracks RSVPs, dietary votes, split budgets, and vendor deadlines without flooding personal group chats. |
+| 12 | **`cue-travel-disruption-rebooker`** | Email/Phone Triggers, Trip.com/Calendar Connectors, Wallet | Watches confirmation emails/SMS for delays/cancellations, pre-stages alternate flights/hotels + hotel check-in notifications within policy caps. |
+| 13 | **`cue-appointment-slot-sniper`** | Scheduled Browser Routines, Calendar, Phone/SMS | Polls DMV, embassy/visa, specialist clinic, or restaurant portals for earlier cancellations, checks calendar conflicts, and holds/alerts immediately. |
+| 14 | **`cue-venue-qr-dining-concierge`** | Venue QR Code Session, Dream Dietary Memory, Wallet | Applies stored allergies/dietary/spice/budget rules when scanning restaurant/café QR menus, flags hidden service charges, and stages split/group orders. |
+| 15 | **`cue-bill-and-refund-negotiator`** | Dedicated Phone Number, Dedicated Email, Receipt Ledger | Automates internet/telecom retention calls, airline delay compensation claims, and defective-item return escalations with documented escalation ladders. |
+| 16 | **`cue-receipt-to-expense-vault`** | Dedicated Email Alias, Cloud Sandbox, Spreadsheet/Xero Connector | Auto-ingests emailed invoices and wallet receipts, normalizes tax/FX lines, flags missing VAT/receipts, and exports monthly accountant-ready CSVs. |
+| 17 | **`cue-shared-group-trip-captain`** | Multi-Agent Group Chat, WhatsApp/iMessage, Wallet | Coordinates multi-person trips or family events: tracks RSVPs, dietary votes, split budgets, and vendor deadlines without flooding personal group chats. |
