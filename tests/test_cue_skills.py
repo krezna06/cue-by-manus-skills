@@ -5,6 +5,7 @@ Tests:
   2. Real CLI subprocess tests + edge cases across all 6 bundled Python scripts.
 """
 
+import ast
 import hashlib
 import importlib.util
 import json
@@ -35,10 +36,10 @@ def run_cli(script_path: Path, args: list[str]) -> subprocess.CompletedProcess:
 
 
 class TestPackagingAndSpec(unittest.TestCase):
-  def test_validate_and_package_all_ten_skills(self):
+  def test_validate_and_package_all_eleven_skills(self):
     res = run_cli(ROOT / "scripts" / "package_and_validate.py", [])
     self.assertEqual(res.returncode, 0, msg=f"stderr={res.stderr}\nstdout={res.stdout}")
-    self.assertIn("Validated 10 Cue by Manus skills", res.stdout)
+    self.assertIn("Validated 11 Cue by Manus skills", res.stdout)
 
     core_skills = [
         "cue-credit-guard",
@@ -51,6 +52,7 @@ class TestPackagingAndSpec(unittest.TestCase):
     creator_skills = [
         "cue-creator-research-scout",
         "cue-creator-script-architect",
+        "cue-creator-science-shorts",
         "cue-creator-production-qa",
         "cue-creator-delivery-ops",
     ]
@@ -100,6 +102,39 @@ class TestPackagingAndSpec(unittest.TestCase):
       for name in creator_skills:
         self.assertIn(f"{name}/SKILL.md", names)
       self.assertNotIn("cue-credit-guard/SKILL.md", names)
+
+  def test_all_skill_clis_help_exits_zero_for_root_and_all_subcommands(self):
+    scripts = sorted([
+        *SKILLS_DIR.rglob("scripts/*.py"),
+        *CREATOR_SKILLS_DIR.rglob("scripts/*.py"),
+    ])
+    self.assertEqual(len(scripts), 11)
+    for script_path in scripts:
+      tree = ast.parse(script_path.read_text(encoding="utf-8"), filename=str(script_path))
+      subcommands: list[str] = []
+      for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "add_parser"
+            and node.args
+            and isinstance(node.args[0], ast.Constant)
+            and isinstance(node.args[0].value, str)
+        ):
+          subcommands.append(node.args[0].value)
+
+      root_res = run_cli(script_path, ["--help"])
+      self.assertEqual(root_res.returncode, 0, f"{script_path} --help failed: {root_res.stderr}")
+      self.assertIn("usage:", root_res.stdout)
+      self.assertNotIn("Traceback", root_res.stderr)
+      self.assertNotIn("%%", root_res.stdout)
+
+      for subcmd in subcommands:
+        sub_res = run_cli(script_path, [subcmd, "--help"])
+        self.assertEqual(sub_res.returncode, 0, f"{script_path} {subcmd} --help failed: {sub_res.stderr}")
+        self.assertIn("usage:", sub_res.stdout)
+        self.assertNotIn("Traceback", sub_res.stderr)
+        self.assertNotIn("%%", sub_res.stdout)
 
 
 class TestCueCreditGuard(unittest.TestCase):
